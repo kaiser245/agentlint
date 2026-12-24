@@ -1,0 +1,24 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "agentlint"
+version = "0.1.0"
+description = "Offline detector for hidden prompt injections, zero-width chars, and homoglyphs"
+requires-python = ">=3.11"
+dependencies = [
+  "typer",
+  "rich",
+  "pydantic",
+  "confusable-homoglyphs",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+agentlint = "agentlint.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/agentlint"]
