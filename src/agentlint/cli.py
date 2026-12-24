@@ -10,7 +10,10 @@ from agentlint.reporters.json_out import render_json
 from agentlint.reporters.terminal import render_terminal
 from agentlint.scanner import scan_target
 
-app = typer.Typer(help="Offline linter for hidden prompt/agent risks.")
+app = typer.Typer(
+    help="Offline linter for hidden prompt/agent risks.",
+    no_args_is_help=True,
+)
 
 
 @app.command()
@@ -25,3 +28,9 @@ def scan(
     else:
         render_terminal(report)
     sys.exit(report.exit_code)
+
+
+@app.command()
+def version() -> None:
+    """Print AgentLint version."""
+    typer.echo("0.1.0")
